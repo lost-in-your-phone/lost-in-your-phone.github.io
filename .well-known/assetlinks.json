@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.lostinyourphone.planner",
+      "sha256_cert_fingerprints": [
+        "76:E7:B1:B7:8E:39:6E:8E:CB:13:10:7B:BA:15:AE:73:3E:F3:72:0C:8F:DF:CF:F3:5C:40:21:BC:35:BC:D7:75"
+      ]
+    }
+  }
+]
