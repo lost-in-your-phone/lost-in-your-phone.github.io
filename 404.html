@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planner</title>
+<base href="/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#141414;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+main{max-width:640px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:-0.02em}
+h2{font-size:17px;margin:28px 0 8px}
+p{margin:0 0 10px}
+.sub{color:#8A8A85;font-size:15px;margin-bottom:24px}
+ul{margin:0;padding-left:18px}
+li{margin:4px 0}
+.card{background:#F5F5F3;border-radius:18px;padding:18px 20px;margin:14px 0}
+.card h2{margin-top:0}
+a{color:#141414}
+.btn{display:block;text-align:center;background:#141414;color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:15px;margin:12px 0;font-size:16px}
+.btn.plain{background:#F5F5F3;color:#141414}
+.code{font-size:34px;font-weight:800;letter-spacing:6px;text-align:center;margin:8px 0}
+.links a{margin-right:14px}
+footer{margin-top:40px;color:#8A8A85;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<div id="invite" hidden>
+  <h1>그룹 초대</h1>
+  <p class="sub">Planner 앱에서 열어 주세요.</p>
+  <div class="card">
+    <p>초대 코드</p>
+    <div class="code" id="code"></div>
+  </div>
+  <a class="btn" id="open" href="#">앱에서 열기</a>
+  <p>안 열리면 앱 → 친구들 → <b>초대 코드로 들어가기</b>에 위 코드를 넣어 주세요.</p>
+</div>
+<div id="missing" hidden>
+  <h1>없는 페이지예요</h1>
+  <p class="sub">주소를 다시 확인해 주세요.</p>
+  <a class="btn plain" href="./">처음으로</a>
+</div>
+<script>
+(function () {
+  var m = location.pathname.match(/\/join\/([0-9A-Za-z]{4,12})\/?$/);
+  if (!m) { document.getElementById('missing').hidden = false; return; }
+  var code = m[1].toUpperCase();
+  document.getElementById('code').textContent = code;
+  var android = /Android/i.test(navigator.userAgent);
+  document.getElementById('open').href = android
+    ? 'intent:///join/' + code + '#Intent;scheme=planner;package=com.lostinyourphone.planner;end'
+    : 'planner:///join/' + code;
+  document.getElementById('invite').hidden = false;
+})();
+</script>
+<footer>Lost in Your Phone · <a href="mailto:lostinyourphone@gmail.com">lostinyourphone@gmail.com</a></footer>
+</main>
+</body>
+</html>
